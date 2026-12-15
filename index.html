@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RescateGest - UI Kit de Rescates y Adopciones</title>
+
+  <!-- PureCSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.1.0/build/pure-min.css" integrity="sha384-kj0X2NG2KHBie8Tq8fH1kxnyWM9XsXQpq7XdwbKmFKjwwaXGKBlB2Klu3VOltSFx" crossorigin="anonymous">
+
+  <!-- UI Kit CSS3 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <h1>RescateGest</h1>
+    <nav class="nav-menu" aria-label="Navegación principal">
+      <a href="#registro" class="nav-item activo">Registrar rescate</a>
+      <a href="#fichas" class="nav-item">Animales en refugio</a>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenedor">
+    <h2 class="titulo-pagina">Registrar rescate</h2>
+    <p class="subtitulo-pagina">Completa los datos del animal rescatado y selecciona su nivel de urgencia.</p>
+
+    <!-- 1. TARJETA DE FORMULARIO Y BOTONES -->
+    <section id="registro" class="card">
+      <h2>Datos del animal</h2>
+      <form action="#" method="post">
+        <div class="campo">
+          <label for="nombre-animal">Nombre del animal *</label>
+          <input type="text" id="nombre-animal" placeholder="Ej. Toby" required>
+        </div>
+
+        <div class="campo">
+          <label for="ubicacion">Zona de rescate *</label>
+          <input type="text" id="ubicacion" placeholder="Ej. Parque Central, Sector Norte" required>
+        </div>
+
+        <div class="campo">
+          <label for="especie">Especie *</label>
+          <select id="especie" required>
+            <option value="">Seleccione una especie</option>
+            <option value="canino">Canino (Perro)</option>
+            <option value="felino">Felino (Gato)</option>
+            <option value="ave">Ave / Silvestre</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="urgencia">Nivel de urgencia *</label>
+          <select id="urgencia" required>
+            <option value="alta">Alta - Atención veterinaria inmediata</option>
+            <option value="media">Media - En observación</option>
+            <option value="baja">Baja - Listo para adopción</option>
+          </select>
+        </div>
+
+        <!-- BOTONES REQUERIDOS: Primario, Secundario y Peligro (+ variantes PureCSS) -->
+        <div class="grupo-botones">
+          <button type="submit" class="button-primary pure-button">Guardar (Primario)</button>
+          <button type="button" class="button-secondary pure-button">Historial (Secundario)</button>
+          <button type="button" class="button-error pure-button">Emergencia (Peligro)</button>
+          <button type="button" class="button-success pure-button">Aprobar Adopción</button>
+          <button type="reset" class="button-warning pure-button">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. TARJETAS DE ANIMALES (Cards) Y ALERTAS (Badges) -->
+    <section id="fichas" class="card">
+      <h2>Fichas de animales y niveles de urgencia</h2>
+
+      <!-- Tarjeta individual de animal 1 -->
+      <article class="ficha-animal">
+        <div class="ficha-header">
+          <h3>Toby (Canino)</h3>
+          <span class="badge badge-alta">Urgencia Alta</span>
+        </div>
+        <p><strong>Zona:</strong> Av. Central y 5ta</p>
+        <p><strong>Diagnóstico:</strong> Fractura en extremidad delantera, requiere cirugía inmediata.</p>
+      </article>
+
+      <!-- Tarjeta individual de animal 2 -->
+      <article class="ficha-animal">
+        <div class="ficha-header">
+          <h3>Luna (Felino)</h3>
+          <span class="badge badge-media">Urgencia Media</span>
+        </div>
+        <p><strong>Zona:</strong> Parque La Carolina</p>
+        <p><strong>Diagnóstico:</strong> Deshidratación leve, en tratamiento y observación.</p>
+      </article>
+
+      <!-- Tarjeta individual de animal 3 -->
+      <article class="ficha-animal">
+        <div class="ficha-header">
+          <h3>Max (Canino)</h3>
+          <span class="badge badge-baja">Urgencia Baja</span>
+        </div>
+        <p><strong>Zona:</strong> Refugio Sur</p>
+        <p><strong>Diagnóstico:</strong> Vacunado, desparasitado y listo para adopción.</p>
+      </article>
+
+      <!-- Tabla resumen -->
+      <table class="pure-table tabla-rescates">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Animal</th>
+            <th scope="col">Especie</th>
+            <th scope="col">Urgencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>Toby</td>
+            <td>Canino</td>
+            <td><span class="badge badge-alta">Alta</span></td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>Luna</td>
+            <td>Felino</td>
+            <td><span class="badge badge-media">Media</span></td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td>Max</td>
+            <td>Canino</td>
+            <td><span class="badge badge-baja">Baja</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="pie">
+      Sistema de Control de Rescates y Adopciones Animales &copy; 2026
+    </footer>
+  </main>
+
+</body>
+</html>

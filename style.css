@@ -1,0 +1,296 @@
+/* 1. CONFIGURACIÓN DEL DESIGN SYSTEM */
+:root {
+  /* Paleta de colores corporativa */
+  --primario: #8cc0d8;                  
+  --primario-hover: #2d5a44;
+  --secundario: rgb(28, 126, 157);      
+  --secundario-hover: rgb(21, 98, 123);
+  --exito: rgb(21, 135, 48);            
+  --exito-hover: rgb(16, 107, 38);
+  --error: rgb(131, 60, 60);            
+  --error-hover: rgb(168, 46, 46);
+  --advertencia: rgb(180, 94, 16);      
+  --advertencia-hover: rgb(146, 75, 11);
+
+  /* Superficies, bordes y texto */
+  --fondo: #caa088;
+  --borde: #e5ece8;
+  --borde-input: #cbd5d0;
+  --texto: #1e2923;
+  --texto-suave: #52665b;
+}
+
+/* Regla general box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Tipografía base */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* ESTRUCTURA GENERAL (Encabezado, Contenedor y Pie)*/
+.encabezado {
+  background-color: var(--primario);
+  color: #ffffff;
+  padding: 20px 24px;
+}
+
+.encabezado h1 {
+  margin: 0 0 14px 0;
+  font-size: 1.5rem;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
+}
+
+.nav-item.activo,
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.contenedor {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.titulo-pagina {
+  margin: 0 0 6px 0;
+  font-size: 1.65rem;
+  color: var(--texto);
+}
+
+.subtitulo-pagina {
+  margin: 0 0 24px 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.pie {
+  padding: 18px 0;
+  border-top: 1px solid var(--borde);
+  color: #52665b;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* 2. DESARROLLO DE COMPONENTES*/
+
+/* A. TARJETAS (Cards) con box-shadow y bordes redondeados --- */
+.card {
+  background-color: var(--borde);
+  padding: 22px;
+  border: 3px solid var(--borde);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(32, 65, 49, 0.07);
+  margin-bottom: 20px;
+}
+.card h2 {
+  margin: 0 0 18px 0;
+  font-size: 1.2rem;
+  color: var(--texto);
+}
+
+/* Tarjeta específica de ficha de animal */
+.ficha-animal {
+  background-color: #a294d4;
+  padding: 18px;
+  border: 1px solid var(--borde-input);
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 14px;
+}
+
+.ficha-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.ficha-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--primario);
+}
+
+.ficha-animal p {
+  margin: 4px 0;
+  font-size: 0.92rem;
+}
+
+/* B. FORMULARIOS (input y select con bordes, padding y sombreado al clic) */
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--texto);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #945e7e;
+  border: 1px solid var(--borde-input);
+  border-radius: 8px;
+  color: var(--texto);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px rgba(32, 65, 49, 0.22);
+}
+
+/* C. BOTONES (Primario, Secundario y Peligro con :hover y :focus) */
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.button-primary,
+.button-secondary,
+.button-error,
+.button-success,
+.button-warning {
+  color: white;
+  border-radius: 4px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Botón Primario */
+.button-primary {
+  background: var(--primario);
+}
+.button-primary:hover {
+  background: var(--primario-hover);
+}
+.button-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(32, 65, 49, 0.35);
+}
+
+/* Botón Secundario */
+.button-secondary {
+  background: var(--secundario);
+}
+.button-secondary:hover {
+  background: var(--secundario-hover);
+}
+.button-secondary:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(28, 126, 157, 0.35);
+}
+
+/* Botón de Peligro (Error) */
+.button-error {
+  background: var(--error);
+}
+.button-error:hover {
+  background: var(--error-hover);
+}
+.button-error:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(202, 60, 60, 0.35);
+}
+
+/* Variantes adicionales PureCSS (Éxito y Advertencia) */
+.button-success {
+  background: var(--exito);
+}
+.button-success:hover {
+  background: var(--exito-hover);
+}
+.button-success:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(21, 135, 48, 0.35);
+}
+
+.button-warning {
+  background: var(--advertencia);
+}
+.button-warning:hover {
+  background: var(--advertencia-hover);
+}
+.button-warning:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(180, 94, 16, 0.35);
+}
+
+/* D. ALERTAS / BADGES (Urgencia Alta, Media y Baja)*/
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 20px;
+  color: #382727;
+  text-transform: uppercase;
+}
+
+.badge-alta {
+  background-color: var(--error);
+}
+
+.badge-media {
+  background-color: var(--advertencia);
+}
+
+.badge-baja {
+  background-color: var(--exito);
+}
+
+/* Tabla de control */
+.tabla-rescates {
+  width: 100%;
+  background-color: #729774;
+  border-radius: 8px;
+  overflow: hidden;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.tabla-rescates th,
+.tabla-rescates td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla-rescates thead {
+  background-color: var(--primario);
+  color: #ffffff;
+}
