@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Rescates - Sistema de Control de Rescate y Adopción</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
@@ -11,52 +13,56 @@
             <ul>
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="reportar.html">Reportar Rescate</a></li>
-                <li><a href="rescates.html">Lista de Rescates</a></li>
+                <li><a href="rescates.html" class="active">Lista de Rescates</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
         <section>
-            <h2>LISTA DE RESCATES REGISTRADOS</h2>
-            <p>Casos de animales rescatados ingresados actualmente en el refugio.</p>
+            <div class="section-header">
+                <h2>LISTA DE RESCATES REGISTRADOS</h2>
+                <p>Casos de animales rescatados ingresados actualmente en el refugio.</p>
+            </div>
 
-            <article>
+            <article class="card">
                 <h3>Tabla de Casos</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Número</th>
-                            <th>Nombre provisional</th>
-                            <th>Categoría</th>
-                            <th>Urgencia</th>
-                            <th>Descripción</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Toby</td>
-                            <td>Perros</td>
-                            <td>Alta</td>
-                            <td>Encontrado en el Parque Central con herida en pata delantera y deshidratación.</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Luna</td>
-                            <td>Gatos</td>
-                            <td>Media</td>
-                            <td>Rescatada en Av. Universitaria con bajo peso, sin lesiones graves.</td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>Zarigüeya #01</td>
-                            <td>Fauna Silvestre</td>
-                            <td>Baja</td>
-                            <td>Hallada desorientada en zona urbana, en buen estado físico general.</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número</th>
+                                <th>Nombre provisional</th>
+                                <th>Categoría</th>
+                                <th>Urgencia</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Toby</strong></td>
+                                <td>Perros</td>
+                                <td><span class="badge badge-alta">Alta</span></td>
+                                <td>Encontrado en el Parque Central con herida en pata delantera y deshidratación.</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>Luna</strong></td>
+                                <td>Gatos</td>
+                                <td><span class="badge badge-media">Media</span></td>
+                                <td>Rescatada en Av. Universitaria con bajo peso, sin lesiones graves.</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>Zarigüeya #01</strong></td>
+                                <td>Fauna Silvestre</td>
+                                <td><span class="badge badge-baja">Baja</span></td>
+                                <td>Hallada desorientada en zona urbana, en buen estado físico general.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </article>
         </section>
     </main>
